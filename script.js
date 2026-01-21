@@ -100,6 +100,8 @@ let data = [
   },
 ];
 
+let selectedProducts = [];
+
 const cardsDiv = document.querySelector(".cards");
 
 let finalString = ``;
@@ -112,7 +114,7 @@ for (let item of data) {
             <div class="info">
               <p>${item.category}</p>
               <h3>${item.name}</h3>
-              <span>${"$" + item.price.toFixed(2)}</span>
+              <h4>${"$" + item.price.toFixed(2)}</h4>
             </div>
             <button class="add-to-cart">
               <img src="./assets/images/icon-add-to-cart.svg" /> Add to Cart
@@ -137,6 +139,28 @@ for (let item of addToCart) {
   item.addEventListener("click", () => {
     item.classList.add("hidden");
     item.nextElementSibling.classList.remove("hidden");
+
+    let parentCard = item.parentElement;
+    let productName = parentCard.querySelector("h3").textContent;
+    let productPrice = +parentCard
+      .querySelector("h4")
+      .textContent.replace("$", "");
+    let productQuantity = 1;
+
+    let newObject = {
+      name: productName,
+      price: productPrice,
+      quantity: productQuantity,
+    };
+
+    selectedProducts.push(newObject);
+
+    // console.log(parentCard);
+    // console.log(productName);
+    // console.log(productPrice);
+
+    // console.log (newObject)
+    console.log(selectedProducts)
   });
 }
 
@@ -149,17 +173,38 @@ for (let item of quantityButton) {
 
   let quantity = 1;
 
+  let parentCard = item.parentElement;
+  let productName = parentCard.querySelector("h3").textContent;
+
   incrementButton.addEventListener("click", () => {
     quantity++;
     quantitySpan.textContent = quantity;
+
+    // console.log(productName)
+    selectedProducts.map((item) => {
+      item.name === productName && item.quantity++;
+      console.log(item);
+      console.log(selectedProducts);
+    });
   });
 
   decrementButton.addEventListener("click", () => {
     if (quantity === 1) {
       item.classList.add("hidden");
       item.previousElementSibling.classList.remove("hidden");
-      return
+
+      selectedProducts = selectedProducts.filter((item) => {
+        return item.name !== productName;
+      });
+      console.log(selectedProducts);
+      return;
     }
+
+    selectedProducts.map((item) => {
+      item.name === productName && item.quantity--;
+      console.log(item);
+      console.log(selectedProducts);
+    });
 
     quantity--;
     quantitySpan.textContent = quantity;

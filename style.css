@@ -102,7 +102,7 @@ main section h2 {
   font-weight: 600;
   line-height: normal;
 }
-.card .info span {
+.card .info h4 {
   color: #c73b0f;
   font-family: "Red Hat Text";
   font-size: 16px;
