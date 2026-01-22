@@ -118,13 +118,12 @@ main section h2 {
   border-radius: 24px;
   border: 0;
   background-color: #c73b0f;
-  gap: 43px;
+  gap: 45px;
   position: absolute;
   top: 218px;
   left: 45px;
   width: 162px;
   height: 46px;
-  justify-content: space-between;
   color: #fff;
   font-family: "Red Hat Text";
   font-size: 14px;
@@ -141,9 +140,72 @@ main section h2 {
 .quantity-button .decrement {
   padding: 5px 0;
 }
+.quantity-button .increment {
+  margin-left: auto;
+}
 
 .hidden {
   display: none !important;
+}
+
+.your-cart {
+  color: #c73b0f;
+  font-family: "Red Hat Text";
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  margin-bottom: 24px;
+}
+
+.span1 {
+  color: #260f08;
+  /* text-preset-4-bold */
+  font-family: "Red Hat Text";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  margin-bottom: 4px;
+}
+
+.span-div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f5eeec;
+  margin-bottom: 16px;
+}
+
+.span2 {
+  color: #c73b0f;
+  /* text-preset-4-bold */
+  font-family: "Red Hat Text";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.span3 {
+  color: #87635a;
+  /* text-preset-4 */
+  font-family: "Red Hat Text";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.span4 {
+  color: #87635a;
+  /* text-preset-4-bold */
+  font-family: "Red Hat Text";
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
 }
 
 @font-face {
